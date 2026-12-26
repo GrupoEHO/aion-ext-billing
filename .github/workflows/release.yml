@@ -1,0 +1,30 @@
+name: Release AION #EXT Plugin (Hybrid Native)
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest.json
+        run: |
+          python3 -c 'import json; m=json.load(open("manifest.json")); assert m["id"]=="aion/billing"; print("OK", m["id"], m["ver"])'
+      - name: Package native sources
+        run: |
+          tar -czf aion-ext-billing.tar.gz manifest.json android ios web
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            manifest.json
+            aion-ext-billing.tar.gz
+            android/AionBillingService.java
+            ios/AionBillingService.swift
+            web/billing.js

@@ -1,0 +1,138 @@
+{
+  "abi": 1,
+  "id": "aion/billing",
+  "ver": "1.0.0",
+  "caps": [
+    "net"
+  ],
+  "errs": [
+    "unsupported_platform",
+    "not_configured",
+    "user_cancelled",
+    "purchase_failed",
+    "network_error"
+  ],
+  "types": {},
+  "fns": {
+    "configure": {
+      "args": [
+        {
+          "n": "app_user_id",
+          "t": "str",
+          "opt": false
+        }
+      ],
+      "ret": "map<str, any>",
+      "async": true,
+      "errs": [
+        "unsupported_platform",
+        "not_configured",
+        "network_error"
+      ],
+      "scope": [
+        "client",
+        "web",
+        "android",
+        "ios"
+      ]
+    },
+    "get_offerings": {
+      "args": [],
+      "ret": "list<any>",
+      "async": true,
+      "errs": [
+        "unsupported_platform",
+        "not_configured",
+        "network_error"
+      ],
+      "scope": [
+        "client",
+        "web",
+        "android",
+        "ios"
+      ]
+    },
+    "purchase": {
+      "args": [
+        {
+          "n": "package_id",
+          "t": "str",
+          "opt": false
+        }
+      ],
+      "ret": "map<str, any>",
+      "async": true,
+      "errs": [
+        "unsupported_platform",
+        "not_configured",
+        "user_cancelled",
+        "purchase_failed",
+        "network_error"
+      ],
+      "scope": [
+        "client",
+        "web",
+        "android",
+        "ios"
+      ]
+    },
+    "restore": {
+      "args": [],
+      "ret": "map<str, any>",
+      "async": true,
+      "errs": [
+        "unsupported_platform",
+        "not_configured",
+        "network_error"
+      ],
+      "scope": [
+        "client",
+        "web",
+        "android",
+        "ios"
+      ]
+    }
+  },
+  "web": {
+    "entry": "web/billing.js",
+    "sources": [
+      "web/billing.js"
+    ]
+  },
+  "android": {
+    "min_sdk": 24,
+    "permissions": [
+      "com.android.vending.BILLING"
+    ],
+    "dependencies": [
+      "com.revenuecat.purchases:purchases:8.10.0"
+    ],
+    "service_classes": {
+      "default": "dev.aion.ext.billing.AionBillingService"
+    },
+    "sources": [
+      "android/AionBillingService.java"
+    ]
+  },
+  "ios": {
+    "min_ios": "15.0",
+    "frameworks": [
+      "StoreKit"
+    ],
+    "spm_packages": [
+      {
+        "url": "https://github.com/RevenueCat/purchases-ios-spm.git",
+        "version": "5.14.0",
+        "products": [
+          "RevenueCat"
+        ]
+      }
+    ],
+    "service_classes": {
+      "default": "AionBillingService"
+    },
+    "sources": [
+      "ios/AionBillingService.swift"
+    ]
+  }
+}
